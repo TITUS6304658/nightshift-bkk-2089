@@ -136,10 +136,28 @@ function billboard(n){
     c.restore();c.fillStyle='#0004';for(let i=0;i<h;i+=5)c.fillRect(0,i,w,2)
   })
 }
+// Each district gets its own colour grade of the skyline (Yaowarat: original, Sathon: amber, Asok: ice blue).
+function gradeSky(img,deg,sat,bright){
+  const cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+  const c=cv.getContext('2d');c.drawImage(img,0,0);
+  const data=c.getImageData(0,0,cv.width,cv.height),d=data.data;
+  const a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  const m=[.213+co*.787-si*.213,.715-co*.715-si*.715,.072-co*.072+si*.928,
+           .213-co*.213+si*.143,.715+co*.285+si*.140,.072-co*.072-si*.283,
+           .213-co*.213-si*.787,.715-co*.715+si*.715,.072+co*.928+si*.072];
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2];
+    let R=m[0]*r+m[1]*g+m[2]*b,G=m[3]*r+m[4]*g+m[5]*b,B=m[6]*r+m[7]*g+m[8]*b;
+    const L=.299*R+.587*G+.114*B;
+    d[i]=(L+(R-L)*sat)*bright;d[i+1]=(L+(G-L)*sat)*bright;d[i+2]=(L+(B-L)*sat)*bright;
+  }
+  c.putImageData(data,0,0);return cv;
+}
 const shell=document.getElementById('road'),canvasCtx=shell.getContext('2d',{alpha:false});
 class Expressway{
   constructor(){
-    this.sky=imageLoad('sky');this.car=imageLoad('rx');this.traffic=[0,1,2,3].map(a=>imageLoad('traffic'+a));
+    this.sky=imageLoad('sky');this.skies=[this.sky,this.sky,this.sky];this.skyFrom=0;this.skyZone=0;this.skyMix=1;
+    this.sky.addEventListener('load',()=>{try{this.skies=[this.sky,gradeSky(this.sky,48,1.15,1.05),gradeSky(this.sky,-62,1.1,.98)]}catch(e){}});this.car=imageLoad('rx');this.traffic=[0,1,2,3].map(a=>imageLoad('traffic'+a));
     this.blur=['0,193,255','255,0,148','255,12,38','218,255,30','124,81,255','174,236,255','1,0,18'].map(glowAsset);
     this.towers=Array.from({length:10},(_,k)=>tower(k));this.coins=createCoin();this.panels=[];this.adverts=[];this.ground=asphalt();
     this.rain=[];this.bits=[];this.c=canvasCtx;
@@ -185,7 +203,13 @@ class Expressway{
     const sw=Math.max(W*1.105,H*(skinny?1.46:1.74)),sh=H*(skinny?.739:.81);
     let skyX=(W-sw)*.5+this.bend*.16-this.cam*.08+(skinny?sw*(z===0?-.10:z===1?.125:-.16):0);
     skyX=clamp(skyX,W-sw+8,-8);
-    if(this.sky.naturalWidth)c.drawImage(this.sky,skyX,-H*.014,sw,sh);
+    if(run.distance<1&&z===0){this.skyZone=0;this.skyMix=1}
+    if(z!==this.skyZone){this.skyFrom=this.skyZone;this.skyZone=z;this.skyMix=0}
+    this.skyMix=Math.min(1,this.skyMix+(dt||.016)/1.6);
+    if(this.sky.naturalWidth){
+      if(this.skyMix<1)c.drawImage(this.skies[this.skyFrom],skyX,-H*.014,sw,sh);
+      c.globalAlpha=this.skyMix;c.drawImage(this.skies[z],skyX,-H*.014,sw,sh);c.globalAlpha=1;
+    }
     const haze=c.createLinearGradient(0,.32*H,0,.81*H);
     haze.addColorStop(0,'#11183200');haze.addColorStop(.35,['#38178349','#b80d3859','#1a24a25a'][z]);haze.addColorStop(1,'#09162c');
     c.fillStyle=haze;c.fillRect(-12,0,W+24,H);
