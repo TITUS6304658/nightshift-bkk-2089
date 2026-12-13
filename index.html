@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050817">
+<title>NIGHTSHIFT — Bangkok 2089</title>
+<meta name="description" content="ขับรถฝ่าแสงนีออนบนทางด่วนกรุงเทพฯ เก็บพลังไนโตร และเข้าเส้นชัยให้ครบ 3 เขต">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='10' fill='%23040918'/%3E%3Cpath fill='%23e2ff38' d='M4 48L16 12H28L35 32L42 12H55L43 48H31L24 28L17 48Z'/%3E%3C/svg%3E">
+<link rel="preload" href="art/afterdark.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="home">
+<svg aria-hidden="true" id="defs" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M6 3h12v4c0 6-3.4 9-6 9S6 13 6 7V3ZM6 5H2v2a5 5 0 0 0 5.5 5M18 5h4v2a5 5 0 0 1-5.5 5M12 16v4M7 21h10"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3v18l16-9z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="gamepad" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 2 5 8s-1.5 8-5 4l-1.4-1.6H8.4L7 17c-3.5 4-6 2-5-4S4 5 7 5Z"/><path d="M5.2 10.5h4.6M7.5 8.2v4.6m7.6-1.4h.1M18 9h.1" stroke-linecap="round"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M5 5v14l11-7zM18 5v14" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="4"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M4 11a8.2 8.2 0 1 1 1.8 6M4 4v7h7"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M2 11L12 3l10 8M5 9v12h5v-7h4v7h5V9"/></symbol>
+<symbol id="flash" viewBox="0 0 24 24"><path d="M15 1L3 14h8L9 23l12-14h-8Z" fill="currentColor" stroke-width=".5"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l9 3v6c0 4-5 9-9 11-4-2-9-7-9-11V5z"/><path d="M8 12h8m-4-4v8"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M9 2h6M12 8v5l3 1.5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" stroke-width="3.5"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" stroke-width="3.5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V3h16v12H4"/><path fill="currentColor" stroke="none" d="M4 3h5.3v6H4zm10.6 0H20v6h-5.4zM9.3 9h5.3v6H9.3z"/></symbol>
+</defs>
+</svg>
+<main>
+<section id="homeScreen" aria-label="หน้าเริ่มเกม">
+<div class="cover"></div><div class="shade"></div>
+<canvas id="rain"></canvas>
+<div id="record"><svg><use href="#trophy"/></svg><div><span>คะแนนสูงสุด</span><strong id="best">000000</strong></div></div>
+<div class="menu">
+<h1 aria-label="Nightshift Bangkok 2089">
+<svg class="wordmark" role="img" aria-label="Nightshift" viewBox="0 0 580 238" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="ice" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".66" stop-color="#f5f7ff"/><stop offset="1" stop-color="#bed0e7"/></linearGradient>
+<linearGradient id="acid" x2="0" y2="1"><stop stop-color="#f3ff55"/><stop offset=".71" stop-color="#dfff19"/><stop offset="1" stop-color="#c2f600"/></linearGradient>
+<mask id="scratches" maskUnits="userSpaceOnUse" x="-35" y="-10" width="600" height="260"><path fill="white" d="M-35-10h600v260H-35z"/><path d="M-30 85H90L-30 88M465 27h88v4M120 207h122l-120 1.7M-20 184h90l-90 4M385 164h144l-10 3M310 102h65l-65 1.5M15 11h85l-85 2M215 47h57l-57 1.6" fill="black"/></mask>
+</defs>
+<g transform="translate(75 6) skewX(-17)" mask="url(#scratches)" fill="url(#ice)">
+<path d="M0 108V0h34l34 58V0h32v108H66L32 50v58zM109 108V0h35v108z"/>
+<path d="M174 0h91v27h-74l-5 5v45l4 4h41V67h-27V44h61v47l-17 17h-78l-17-17V20z"/>
+<path d="M274 0h34v39h38V0h34v108h-34V68h-38v40h-34zM388 0h112l-9 28h-36v80h-35V28h-32z"/>
+<g fill="url(#acid)" transform="translate(0 115)">
+<path d="M19 0h93l-8 27H37l-4 4v10h56l16 16v33l-18 18H-3l8-27h64l4-4V66H17L0 50V19z"/>
+<path d="M114 0h35v39h40V0h35v108h-35V68h-40v40h-35zM233 0h35v108h-35zM277 0h100v28h-65v17h53v27h-53v36h-35z"/>
+<path d="M385 0h109l-8 28h-36v80h-35V28h-30z"/>
+</g>
+</g>
+<path fill="#ecff32" d="M465 216h46l-4 13h-46zM517 216h14l-4 13h-14zM537 216h7l-4 13h-7z"/>
+</svg>
+<div class="subtitle"><i></i>BANGKOK <b>2089</b><i></i></div>
+</h1>
+<nav class="actions" aria-label="เมนูหลัก">
+<button id="start" class="action primary"><svg><use href="#play"/></svg><span>เริ่มเกม</span><i></i></button>
+<button id="help" class="action"><svg><use href="#gamepad"/></svg><span>วิธีเล่น</span></button>
+</nav>
+</div>
+<div class="radio">
+<button id="music" aria-label="เปิดหรือปิดเพลง"><span id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="track">Midnight Drive</span></button>
+<button id="skip" aria-label="เพลงถัดไป"><svg><use href="#next"/></svg></button>
+</div>
+</section>
+<canvas id="road" aria-label="สนามแข่งรถ" hidden></canvas>
+<section id="hud" hidden aria-label="ข้อมูลระหว่างแข่ง">
+<div class="scoreblock"><div class="small">คะแนน</div><div class="digits" id="points">000000</div><div id="armor"><svg><use href="#shield"/></svg><i></i><i></i><i></i></div></div>
+<div class="progress"><div class="line"><span id="area"></span><span id="km"></span></div><div class="rail"><div id="progress"></div></div><svg><use href="#flag"/></svg></div>
+<div id="callout" role="status" aria-live="polite"></div>
+<div id="combo"></div>
+<div class="instruments">
+<div class="speed"><span class="digits" id="speed">000</span><span>KM/H</span></div>
+<button id="boost" aria-label="ใช้ไนโตร"><svg><use href="#flash"/></svg><div class="tank"><div id="fuel"></div></div><span id="nitroText">NITRO</span></button>
+</div>
+<div id="steer">
+<button id="goLeft" aria-label="เปลี่ยนเลนไปทางซ้าย"><svg><use href="#left"/></svg></button>
+<button id="goRight" aria-label="เปลี่ยนเลนไปทางขวา"><svg><use href="#right"/></svg></button>
+</div>
+<div class="keyhint"><kbd>←</kbd><kbd>→</kbd> เปลี่ยนเลน <kbd>SPACE</kbd> ไนโตร</div>
+</section>
+<div id="tools">
+<button id="audio" class="square" aria-label="ปิดเสียง"><svg><use href="#volume"/></svg></button>
+<button id="screen" class="square" aria-label="เต็มจอ"><svg><use href="#expand"/></svg></button>
+<button id="pauseBtn" class="square" aria-label="หยุดชั่วคราว" hidden><svg><use href="#pause"/></svg></button>
+</div>
+<section id="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+<div class="panel">
+<button id="closeBtn" aria-label="ปิด"><svg><use href="#close"/></svg></button>
+<div class="eyebrow" id="tag"></div>
+<h2 id="dialogTitle"></h2>
+<div id="guide">
+<p>ขับให้ครบ <b>4.8 กม.</b> ผ่าน 3 เขต รถจะเร่งเองตลอดทาง</p>
+<div><svg><use href="#gamepad"/></svg><div><b>เปลี่ยนเลนหลบรถ</b><br>แตะปุ่มซ้ายขวาหรือปัดจอ บนคอมใช้ <kbd>←</kbd> <kbd>→</kbd> หรือ <kbd>A</kbd> <kbd>D</kbd></div></div>
+<div><svg><use href="#flash"/></svg><div><b>เก็บสายฟ้าเพื่อชาร์จไนโตร</b><br>เมื่อเต็ม กดแถบไนโตรหรือ <kbd>Space</kbd> เพื่อพุ่งทะลุรถและรับคะแนนสองเท่า</div></div>
+<div><svg><use href="#shield"/></svg><div><b>รักษาเกราะทั้ง 3 ขีด</b><br>ชนรถเสีย 1 ขีด ผ่านด่านได้คืน 1 ขีด แซงต่อเนื่องเพิ่มตัวคูณได้ถึง 5 เท่า</div></div>
+</div>
+<div id="stats" hidden>
+<div class="result"><span>คะแนน</span><strong id="finalScore">000000</strong><small id="personal">สถิติใหม่!</small></div>
+<div class="statrow"><div>ระยะทาง<b id="finalKm"></b></div><div>เวลา<b id="finalTime"></b></div><div>แซงได้<b id="finalCars"></b></div></div>
+</div>
+<div class="actions">
+<button id="accept" class="action primary"><svg><use href="#play"/></svg><span></span><i></i></button>
+<button id="again" class="action"><svg><use href="#retry"/></svg><span>เริ่มใหม่</span></button>
+<button id="back" class="action"><svg><use href="#home"/></svg><span>หน้าหลัก</span></button>
+</div>
+</div></section>
+</main>
+<script src="sound.js"></script><script src="drive.js"></script><script src="view.js"></script><script src="app.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6967f4e9a14826f',t:'MTc5NzE4MDkzNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6967f4e9a14826f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
